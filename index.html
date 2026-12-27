@@ -1,0 +1,821 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Morgenland · Deine Utopie</title>
+<style>
+:root{color-scheme:light;--paper:#f6f4ea;--white:#fdfcf6;--ink:#243e30;--muted:#52665a;--line:#dcded0;--green:#294c3a;--soft:#e6eddf;--amber:#eeca7d}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:14px/1.45 system-ui,sans-serif}button,input{font:inherit}button{cursor:pointer;color:inherit}button:focus-visible,input:focus-visible,canvas:focus-visible{outline:2px solid #9a5c13;outline-offset:3px}button:disabled{cursor:default;opacity:.54}.shell{max-width:1640px;margin:auto;padding:0 36px}
+header{border-bottom:1px solid var(--line);background:#faf9f0}.header-inner{height:74px;display:flex;align-items:center;justify-content:space-between;gap:12px}.brand,.head-actions,.brand-lockup{display:flex;align-items:center;gap:12px}.brand-icon{display:grid;place-items:center;width:39px;height:39px;background:var(--green);border-radius:11px;color:#edce82}.brand-name{font-family:Georgia,serif;font-size:23px;line-height:1;font-weight:bold;letter-spacing:-.7px}.brand-label{color:var(--muted);font-size:10px;text-transform:uppercase;letter-spacing:1.55px;margin-top:4px;font-weight:650}.saved{font-size:12px;color:var(--muted)}.saved:before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:#79a576;margin-right:6px}.quiet,.primary,.map-button{display:inline-flex;align-items:center;justify-content:center;gap:7px;border:1px solid var(--line);background:var(--white);border-radius:9px;padding:8px 11px;font-weight:650;font-size:12px}.quiet:hover,.map-button:hover{background:#e8eddf}.primary{background:var(--green);color:white;border-color:var(--green)}.primary:hover{background:#38624a}
+main{padding-top:27px!important;padding-bottom:24px!important}.intro{display:flex;align-items:end;justify-content:space-between;gap:13px;margin-bottom:20px}.eyebrow{margin:0 0 4px;color:#59745c;font-size:10px;font-weight:800;text-transform:uppercase;letter-spacing:1.7px}.intro h1{font:normal clamp(31px,4.2vw,55px)/1.02 Georgia,serif;letter-spacing:-.045em;margin:0 0 5px;overflow-wrap:anywhere}.intro p:last-child{margin:5px 0 0;color:var(--muted);font-size:13px}.time{display:flex;align-items:center;gap:11px;flex-shrink:0}.year{font-weight:750}.time .primary{padding:10px 13px}.metrics{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin-bottom:17px}.metric{background:var(--white);border:1px solid var(--line);border-radius:11px;min-width:0;padding:10px 12px;display:flex;gap:10px;align-items:center}.metric-icon{width:33px;height:33px;display:grid;place-items:center;border-radius:8px;background:#e8eee1;color:#3b5f43;flex-shrink:0}.metric:nth-child(2) .metric-icon,.metric:nth-child(3) .metric-icon{background:#f4ead1;color:#755326}.metric:nth-child(4) .metric-icon{background:#e4eeea;color:#346459}.metric:nth-child(5) .metric-icon{background:#eee5e5;color:#79524e}.metric small,.metric strong{display:block}.metric small{font-size:10px;color:var(--muted);font-weight:650}.metric strong{font-size:19px;line-height:1.18;letter-spacing:-.5px}.metric em{font-size:10px;font-style:normal;color:var(--muted);font-weight:550;white-space:nowrap;letter-spacing:0}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) 336px;gap:15px;align-items:stretch}.map{position:relative;min-width:0;height:542px;overflow:hidden;border:1px solid #c8d4b8;border-radius:15px;background:#dce7c7;isolation:isolate}canvas{display:block;width:100%;height:100%;touch-action:none}.map-top,.map-bottom{position:absolute;left:13px;right:13px;display:flex;justify-content:space-between;align-items:start;gap:8px;pointer-events:none}.map-top{top:13px}.map-bottom{bottom:13px;align-items:end}.map-top>* , .map-bottom>*{pointer-events:auto}.map-label,.map-tip{background:#fdfcf3ef;border:1px solid #d5dfc8;border-radius:9px;padding:8px 11px;box-shadow:0 3px 12px #38512414;font-size:11px}.map-label{display:flex;gap:8px;align-items:center;font-weight:750}.map-label svg{color:#527355}.map-tip{max-width:74%;color:#324e39}.map-tools{display:flex;flex-direction:column;gap:5px}.map-button{width:34px;height:34px;padding:0;box-shadow:0 3px 12px #38512414}.map-button.active{background:#f7e9be;border-color:#ad8950}.legend{display:flex;gap:12px;color:var(--muted);font-size:11px;margin:9px 0 0 3px}.legend span:before{content:"";display:inline-block;width:8px;height:8px;border-radius:3px;background:var(--dot);margin-right:5px}
+.side{background:var(--white);border:1px solid var(--line);border-radius:15px;overflow:hidden;height:542px;display:flex;flex-direction:column;box-shadow:0 3px 13px #344c3510}.tablist{display:grid;grid-template-columns:repeat(3,1fr);padding:9px 9px 0;border-bottom:1px solid var(--line);gap:3px}.tab{background:none;border:0;border-bottom:2px solid transparent;padding:8px 2px 10px;font-weight:700;font-size:11px;color:var(--muted);display:flex;gap:5px;align-items:center;justify-content:center}.tab[aria-selected=true]{border-bottom-color:#4c7156;color:var(--ink)}.tab:hover{background:#eff1e6;border-radius:7px 7px 0 0}.side-body{overflow:auto;scrollbar-color:#bbcab7 transparent;padding:14px;flex:1}.panel-head{margin-bottom:13px}.panel-head h2{margin:0;font:normal 25px/1.05 Georgia,serif;letter-spacing:-.5px}.panel-head p{margin:5px 0 0;color:var(--muted);font-size:11px}.cards{display:grid;gap:7px}.card{width:100%;display:flex;align-items:center;text-align:left;gap:9px;border:1px solid var(--line);border-radius:9px;background:#fffef8;padding:8px;min-height:53px}.card:hover,.card.selected{border-color:#719077;background:#eef2e7}.card .tile-icon{background:var(--tint,#e9efe2);width:32px;height:32px;border-radius:7px;display:grid;place-items:center;flex-shrink:0}.card-main{flex:1;min-width:0}.card strong,.card small{display:block}.card strong{font-size:12px}.card small{font-size:10px;color:var(--muted);line-height:1.33;margin-top:2px}.cost{font-size:11px;white-space:nowrap;font-weight:750;color:#557056}.cost.short{color:#8e5238}.panel-foot{border-top:1px solid var(--line);padding:9px 14px;display:flex;align-items:center;justify-content:space-between;gap:8px;color:var(--muted);font-size:10px;background:#f7f7ee}.panel-foot button{background:none;border:none;text-decoration:underline;text-underline-offset:2px;padding:0;font-size:11px}
+.policy{border:1px solid var(--line);border-radius:9px;padding:9px;margin:0 0 8px;min-width:0}.policy legend{padding:0 4px;font-size:12px;font-weight:750}.options{display:flex;gap:4px;flex-wrap:wrap}.options button{border:1px solid var(--line);border-radius:6px;background:#fffef9;padding:5px 6px;font-size:10px}.options button[aria-pressed=true]{background:#e7efdf;border-color:#7c9a7e;font-weight:750}.policy p{margin:6px 0 0;font-size:10px;color:var(--muted)}
+.goals{display:flex;gap:13px;align-items:center;margin-top:15px;background:#efefe0;border:1px solid #e0e0cb;padding:11px 13px;border-radius:11px;flex-wrap:wrap}.goals-title{display:flex;align-items:center;gap:6px;font-weight:750;font-size:12px}.goal{font-size:11px;color:var(--muted);display:inline-flex;align-items:center;gap:5px}.goal.done{color:#345b3e;font-weight:650}.goal i{width:13px;height:13px;border:1px solid #9dab96;border-radius:50%;display:grid;place-items:center;font-style:normal;font-size:9px}.goal.done i{background:#d9e8d2}.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:var(--green);color:white;padding:10px 15px;border-radius:9px;box-shadow:0 4px 20px #0003;z-index:3;max-width:90%;width:max-content}.toast[hidden]{display:none}
+dialog{max-width:min(440px,calc(100% - 28px));width:100%;border:1px solid var(--line);border-radius:15px;padding:21px;background:var(--white);color:var(--ink);box-shadow:0 12px 50px #253c3444}dialog::backdrop{background:#223b3269}dialog h2{font:normal 27px Georgia,serif;margin:0 0 10px}dialog p{margin:8px 0;color:var(--muted);font-size:13px}dialog label{font-size:12px;font-weight:650;display:block;margin:10px 0}dialog input[type=text]{display:block;width:100%;border:1px solid var(--line);border-radius:7px;padding:8px;margin-top:4px;background:white;color:var(--ink)}.dialog-actions{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-top:15px}.dialog-actions .right{display:flex;gap:6px;margin-left:auto}
+@media(max-width:970px){.shell{padding-inline:19px}.layout{grid-template-columns:minmax(0,1fr) 295px}.metric{padding:8px;gap:7px}.metric em{display:none}}@media(max-width:700px){.shell{padding-inline:12px}.header-inner{height:62px}main{padding-top:17px!important}.saved{display:none}.intro{align-items:flex-start;flex-direction:column;margin-bottom:13px}.metrics{grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;margin-bottom:10px}.metric{padding:6px;gap:5px}.metric-icon{width:26px;height:26px}.metric strong{font-size:15px}.layout{grid-template-columns:1fr;gap:10px}.map{height:390px}.side{height:480px}.map-label,.map-tip{padding:6px 8px}.map-top,.map-bottom{left:8px;right:8px}.map-top{top:8px}.map-bottom{bottom:8px}}@media(prefers-reduced-motion:no-preference){button{transition:background .15s,border-color .15s}}
+.map-actions{display:flex;gap:5px}.map-button[hidden]{display:none}
+.metrics{grid-template-columns:repeat(7,minmax(0,1fr))}.metric:nth-child(6) .metric-icon{background:#e8ece2;color:#566842}.metric:nth-child(7) .metric-icon{background:#eee5e5;color:#79524e}
+.tablist{grid-template-columns:repeat(4,1fr)}.tab svg{width:13px;height:13px}.tab{gap:4px}
+.city-note{background:#f0f3e7;border:1px solid var(--line);border-radius:8px;padding:8px 9px;margin:0 0 9px;font-size:11px;color:var(--muted)}.city-note strong{color:var(--ink)}.city-note p{margin:4px 0}.city-note.warning{background:#f7ecd7;border-color:#e4cfa5;color:#694822}.city-note button{margin-top:5px}.city-note progress{width:100%;height:8px;display:block;margin:7px 0;accent-color:#577f5d}.balance{margin:0 0 8px;display:grid;grid-template-columns:1fr auto;gap:5px 8px;font-size:12px}.balance dd{margin:0;text-align:right;font-weight:700}.history{list-style:none;padding:0;margin:0}.history li{border-top:1px solid var(--line);padding:7px 0;font-size:11px;color:var(--muted)}.history strong{display:block;color:var(--ink)}.subhead{font-size:13px;margin:13px 0 6px}
+@media(max-width:1100px){.metrics{grid-template-columns:repeat(4,minmax(0,1fr))}}@media(max-width:700px){.metrics{grid-template-columns:repeat(3,minmax(0,1fr))}.tab{font-size:10px}.tab svg{width:12px;height:12px}}
+@media(min-width:701px){.card{min-height:49px;padding-block:6px}.cards{gap:6px}}
+</style>
+</head>
+<body>
+<header><div class="shell header-inner">
+  <div class="brand"><div class="brand-icon" data-icon="sun"></div><div><div class="brand-name">Morgenland</div><div class="brand-label">Utopie-Sandbox</div></div></div>
+  <div class="head-actions"><span class="saved" id="save-status">Lokal gespeichert</span><button class="quiet" id="settings" title="Einstellungen" aria-label="Einstellungen" data-icon="gear"></button><button class="quiet" id="help"><span data-icon="help"></span> Hilfe</button></div>
+</div></header>
+<main class="shell">
+  <section class="intro"><div><p class="eyebrow">Deine Gesellschaft</p><h1 id="city-name">Neuer Morgen</h1><p id="subtitle">Eine kleine Siedlung. Platz für große Ideen.</p></div><div class="time"><span class="year" id="year">Jahr 1</span><button class="primary" id="advance"><span data-icon="clock"></span> Nächstes Jahr <span aria-hidden="true">→</span></button></div></section>
+  <section class="metrics" id="metrics" aria-label="Kennzahlen"></section>
+  <div class="layout">
+    <div><section class="map" aria-label="Stadtkarte">
+      <canvas id="world" tabindex="0" aria-label="Baukarte. Mit Pfeiltasten ein Feld wählen und mit Eingabe bestätigen."></canvas>
+      <div class="map-top"><div class="map-label"><span data-icon="pin"></span> Lindental</div><div class="map-tools"><button class="map-button" id="zoom-in" aria-label="Vergrößern" title="Vergrößern">+</button><button class="map-button" id="zoom-out" aria-label="Verkleinern" title="Verkleinern">−</button><button class="map-button" id="zoom-reset" aria-label="Ansicht zentrieren" title="Ansicht zentrieren" data-icon="center"></button><button class="map-button" id="network" aria-label="Wegenetz anzeigen" aria-pressed="false" title="Wegenetz anzeigen" data-icon="road"></button></div></div>
+      <div class="map-bottom"><div class="map-tip" id="map-tip" aria-live="polite">Wähle ein Gebäude und setze es auf ein freies Feld.</div><div class="map-actions"><button class="map-button" id="cancel-mode" aria-label="Werkzeug abwählen" title="Werkzeug abwählen" hidden>×</button><button class="map-button" id="remove" aria-label="Gebäude abbauen" aria-pressed="false" title="Gebäude abbauen" data-icon="recycle"></button></div></div>
+    </section><div class="legend" aria-label="Kartenlegende"><span style="--dot:#a8bb76">Bauland</span><span style="--dot:#e5cc96">Wege</span><span style="--dot:#78aaab">Wasser</span></div></div>
+    <aside class="side" aria-label="Stadtverwaltung">
+      <div class="tablist" role="tablist" aria-label="Stadtverwaltung">
+        <button class="tab" id="tab-build" role="tab" aria-controls="panel" aria-selected="true"><span data-icon="build"></span> Bauen</button>
+        <button class="tab" id="tab-policy" role="tab" aria-controls="panel" aria-selected="false"><span data-icon="scale"></span> Gesellschaft</button>
+        <button class="tab" id="tab-research" role="tab" aria-controls="panel" aria-selected="false"><span data-icon="spark"></span> Innovation</button>
+        <button class="tab" id="tab-city" role="tab" aria-controls="panel" aria-selected="false"><span data-icon="flag"></span> Stadtinfo</button>
+      </div>
+      <div id="panel" class="side-body" role="tabpanel" aria-labelledby="tab-build"></div>
+      <div class="panel-foot"><span id="panel-status"></span><button id="ledger">Jahresbilanz</button></div>
+    </aside>
+  </div>
+  <section class="goals" id="goals" aria-label="Freiwillige Meilensteine"></section>
+</main>
+<div class="toast" id="toast" role="status" hidden></div>
+<dialog id="dialog"></dialog>
+<script>
+const paths = {
+  sun:'<path d="M3 19h18M5 16h14M7 16a5 5 0 0 1 10 0M12 3v3M4 8l2 2m14-2-2 2"/>',
+  gear:'<circle cx="12" cy="12" r="3"/><path d="M12 2v3m0 14v3M2 12h3m14 0h3M5 5l2 2m10 10 2 2M5 19l2-2M17 7l2-2"/><circle cx="12" cy="12" r="7"/>',
+  help:'<circle cx="12" cy="12" r="9"/><path d="M9 9a3 3 0 1 1 4 3c-1 .4-1 1-1 2m0 3h.01"/>',
+  clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+  people:'<circle cx="10" cy="7" r="3"/><path d="M3 21v-2a7 7 0 0 1 14 0v2m1-16a3 3 0 0 1 0 6m2 3a5 5 0 0 1 2 4v3"/>',
+  box:'<path d="m3 7 9-4 9 4v10l-9 4-9-4zm0 0 9 4 9-4m-9 4v10M8 5l9 4"/>',
+  bolt:'<path d="m13 2-9 12h7l-1 8 10-12h-7z"/>',
+  flask:'<path d="M9 3h6m-5 0v7l-5 8a2 2 0 0 0 2 3h10a2 2 0 0 0 2-3l-5-8V3M8 15h8"/>',
+  heart:'<path d="M20 5c-3-3-7-1-8 2-1-3-5-5-8-2-4 4 0 10 8 15 8-5 12-11 8-15z"/>',
+  pin:'<path d="M19 10c0 5-7 11-7 11S5 15 5 10a7 7 0 1 1 14 0z"/><circle cx="12" cy="10" r="2"/>',
+  build:'<path d="m2 11 10-8 10 8m-3-2v12H5V9m5 12v-6h4v6"/>',
+  scale:'<path d="M12 3v17M6 21h12M3 7h18m-16 0-3 7h6zm14 0-3 7h6z"/>',
+  spark:'<path d="m12 2 2.5 7.5L22 12l-7.5 2.5L12 22l-2.5-7.5L2 12l7.5-2.5z"/>',
+  center:'<path d="M8 4H4v4m12-4h4v4M4 16v4h4m12-4v4h-4"/><circle cx="12" cy="12" r="3"/>',
+  recycle:'<path d="M4 7h16M9 7V4h6v3m-9 0 1 13h10l1-13m-8 4v6m4-6v6"/>',
+  leaf:'<path d="M5 19C0 7 11 3 21 3c0 10-4 21-16 16zm-2 2L15 9"/>',
+  tool:'<path d="M14 4 20 4 20 10 16 14 12 13 6 21 3 18 11 10 10 8z"/>',
+  road:'<path d="M4 21 8 3m12 18-4-18m-4 0v4m0 3v4m0 3v4"/>',
+  flag:'<path d="M5 21V4m0 1c5-5 9 4 14-1v9c-5 5-9-4-14 1"/>'
+};
+const icon = (name,size=16) => '<svg aria-hidden="true" width="'+size+'" height="'+size+'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">'+paths[name]+'</svg>';
+document.querySelectorAll('[data-icon]').forEach(node => {node.innerHTML=icon(node.dataset.icon,node.classList.contains('brand-icon')?26:16);});
+const $ = id => document.getElementById(id);
+const size = 10;
+const buildings = {
+ home:{name:'Wohnkollektiv',cost:18,icon:'build',housing:18,energyUse:2,desc:'+18 Wohnplätze · −2 Energie'},
+ farm:{name:'Agroforst',cost:14,icon:'leaf',sector:'supply',jobs:3,food:12,material:5,desc:'+12 Nahrung, +5 Material · 3 Stellen'},
+ solar:{name:'Solarfeld',cost:16,icon:'bolt',sector:'supply',jobs:1,energy:11,desc:'+11 Energie · 1 Stelle',tint:'#f5ecd4'},
+ shop:{name:'Gemeinschaftswerkstatt',cost:22,icon:'tool',sector:'industry',jobs:4,material:15,energyUse:4,desc:'+15 Material, −4 Energie · 4 Stellen',tint:'#f5ecd4'},
+ lab:{name:'Forschungshaus',cost:23,icon:'flask',sector:'industry',jobs:3,knowledge:9,energyUse:4,desc:'+9 Wissen, −4 Energie · 3 Stellen',tint:'#e6efee'},
+ park:{name:'Gemeinschaftsgarten',cost:11,icon:'heart',joy:4,food:2,desc:'+4 Zufriedenheit, +2 Nahrung',tint:'#f1e8e4'},
+ greenhouse:{name:'Vertikale Gärtnerei',cost:30,icon:'leaf',sector:'supply',jobs:4,food:24,energyUse:5,desc:'+24 Nahrung, −5 Energie · 4 Stellen',tint:'#e6efee'},
+ clinic:{name:'Gesundheitshaus',cost:24,icon:'heart',sector:'care',jobs:4,joy:9,energyUse:3,desc:'+9 Zufriedenheit, −3 Energie · 4 Stellen',tint:'#f1e8e4'},
+ hall:{name:'Nachbarschaftsrat',cost:20,icon:'scale',sector:'care',jobs:2,joy:5,knowledge:3,desc:'+5 Zufriedenheit, +3 Wissen · 2 Stellen',tint:'#f5ecd4'},
+ road:{name:'Fußweg',cost:2,icon:'road',desc:'Ab drei verbundenen Wegen entsteht ein Netz',tint:'#f4ecd8'}
+};
+const innovations = {
+ fabricator:{name:'Offene Fabrikatoren',cost:28,years:2,icon:'tool',desc:'Offene Baupläne für alle. Jede Werkstatt liefert bis zu +8 Material.'},
+ transit:{name:'Schwebebahn für alle',cost:34,years:3,icon:'bolt',desc:'Stadtweiter Gratisverkehr. +10 Zufriedenheit, −5 Energie.'},
+ circular:{name:'Stadtweiter Stoffkreislauf',cost:38,years:2,icon:'leaf',desc:'Abfall wird Rohstoff. +16 Material, −3 Energie.'},
+ library:{name:'Bibliothek der Dinge',cost:22,years:1,icon:'box',desc:'Die Stadt leiht, was sie selten braucht. +6 Material, +6 Zufriedenheit.'},
+ commons:{name:'Globales Wissensnetz',cost:45,years:3,icon:'flask',desc:'Offene Forschung in allen Vierteln. +12 Wissen.'},
+ storage:{name:'Saisonale Wärmespeicher',cost:31,years:2,icon:'sun',desc:'Sommerwärme für den Winter. +12 Energie.'},
+ foodnet:{name:'Essbare Dächer',cost:52,years:3,requires:'circular',icon:'leaf',desc:'Jeder Wohnblock erntet auf dem eigenen Dach. +5 Nahrung je Wohnkollektiv.'},
+ automation:{name:'Bürgereigene Robotik',cost:70,years:4,requires:'fabricator',icon:'gear',desc:'Gemeinsame Roboterflotten ersetzen ein Viertel der Stellen in Produktion und Versorgung.'}
+};
+const policies = {
+ ownership:{name:'Eigentum',choices:[
+  ['Gemeingut','Betriebe und Boden gehören allen. +6 Zufriedenheit.'],
+  ['Genossenschaften','Beschäftigte führen ihre Betriebe gemeinsam. +6 Material/Jahr.'],
+  ['Mischmodell','Öffentliche, genossenschaftliche und private Betriebe. +3 Material/Jahr, +2 Zufriedenheit.']
+ ]},
+ supply:{name:'Verteilung',choices:[
+  ['Nach Bedarf','Großzügige Grundversorgung. +9 Zufriedenheit, −4 Material und mehr Nahrungsbedarf.'],
+  ['Grundgüter frei','+5 Zufriedenheit, −1 Material. Üblicher Nahrungsbedarf.'],
+  ['Arbeitsgutscheine','+4 Material. Der gemessene Nahrungsbedarf sinkt um 10 %.']
+ ]},
+ government:{name:'Entscheidungen',choices:[
+  ['Räte','+4 Zufriedenheit, +2 Wissen. Besetzte Nachbarschaftsräte wirken stärker.'],
+  ['Vollversammlung','+7 Zufriedenheit. Besetzte Nachbarschaftsräte wirken stärker.'],
+  ['Planungsrat','Gewählte Fachräte koordinieren die Planung. +5 Wissen/Jahr.']
+ ]},
+ work:{name:'Arbeitszeit',choices:[
+  ['30 Stunden','+3 Zufriedenheit. Bis zu 55 % der Bevölkerung können Stellen besetzen.'],
+  ['20 Stunden','+9 Zufriedenheit. Bis zu 40 % der Bevölkerung können Stellen besetzen.'],
+  ['Flexible Beiträge','+5 Zufriedenheit. Bis zu 48 % der Bevölkerung können Stellen besetzen.']
+ ]},
+ priority:{name:'Arbeitsplätze zuerst besetzen in …',choices:[
+  ['Versorgung','Zuerst Nahrung und Energie, danach Produktion und Forschung.'],
+  ['Produktion','Zuerst Werkstätten und Forschung, danach die Versorgung.'],
+  ['Gemeinwohl','Zuerst Gesundheitshäuser und Räte, danach die Versorgung. Stellen innerhalb eines Bereichs werden anteilig besetzt.']
+ ]}
+};
+const tileKey = (x,y) => x+','+y;
+const initialBuildings = {
+ '3,3':'home','5,2':'solar','6,4':'farm','6,5':'farm','4,5':'lab','3,5':'park','5,5':'shop',
+ '4,3':'road','5,3':'road','5,4':'road','4,4':'road','3,4':'road','2,4':'road','2,3':'home',
+ '5,6':'road','4,6':'road','3,6':'road','2,6':'road','4,2':'home'
+};
+function fresh() {
+ return {name:'Neuer Morgen',year:1,people:36,material:88,energy:32,knowledge:16,food:46,tiles:{...initialBuildings},tech:[],policy:{ownership:0,supply:1,government:0,work:0,priority:0},free:false,project:null,history:[]};
+}
+const saveKey='morgenland.1';
+function load() {
+ try {
+  const saved=JSON.parse(localStorage.getItem(saveKey));
+  const base=fresh();
+  if(!saved)return base;
+  return {...base,...saved,food:saved.food??Math.max(base.food,saved.people*2),policy:{...base.policy,...saved.policy}};
+ }
+ catch { return fresh(); }
+}
+let state=load(), tab='build', mode=null, hover=null, cursor={x:4,y:4}, keyboard=false, zoom=1, toastTimer, networkVisible=false, forecast;
+let mapMessage='';
+function persist() {
+ try {localStorage.setItem(saveKey,JSON.stringify(state));$('save-status').textContent='Lokal gespeichert';}
+ catch {$('save-status').textContent='Speichern nicht verfügbar';}
+}
+function announce(message) {
+ $('toast').textContent=message;
+ $('toast').hidden=false;
+ clearTimeout(toastTimer);
+ toastTimer=setTimeout(() => {$('toast').hidden=true;},3900);
+}
+const clamp=(value,min,max)=>Math.min(max,Math.max(min,value));
+function neighboringKeys(key) {
+ const [x,y]=key.split(',').map(Number);
+ return [tileKey(x-1,y),tileKey(x+1,y),tileKey(x,y-1),tileKey(x,y+1)];
+}
+function roadNetwork(tiles) {
+ const unseen=new Set(Object.keys(tiles).filter(key=>tiles[key]==='road'));
+ const linked=new Set();
+ for(const first of unseen){
+  const component=[first];
+  unseen.delete(first);
+  for(let i=0;i<component.length;i++){
+   for(const neighbor of neighboringKeys(component[i])){
+    if(unseen.delete(neighbor))component.push(neighbor);
+   }
+  }
+  if(component.length>=3)component.forEach(key=>linked.add(key));
+ }
+ return linked;
+}
+function economy() {
+ const {tiles,people,policy,tech}=state;
+ const {ownership,supply,government,work,priority}=policy;
+ const has=id=>tech.includes(id);
+ const linked=roadNetwork(tiles);
+ const demand={supply:0,industry:0,care:0};
+ const workforce=Math.floor(people*[.55,.40,.48][work]);
+ let capacity=12,connectedHomes=0,homes=0,connected=0;
+ const sites=Object.entries(tiles).filter(([,id])=>id!=='road').map(([key,id])=>{
+  const building=buildings[id];
+  const connection=neighboringKeys(key).some(neighbor=>linked.has(neighbor));
+  const jobs=has('automation')&&building.sector!=='care'?Math.round((building.jobs??0)*.75):building.jobs??0;
+  if(building.sector)demand[building.sector]+=jobs;
+  if(id==='home'){
+   homes++;
+   capacity+=building.housing;
+   if(connection)connectedHomes++;
+  }
+  if(connection)connected++;
+  return {key,id,building,connection,jobs};
+ });
+ const priorities=[['supply','industry','care'],['industry','supply','care'],['care','supply','industry']];
+ const served={};
+ let workersLeft=workforce;
+ for(const sector of priorities[priority]){
+  served[sector]=Math.min(workersLeft,demand[sector]);
+  workersLeft-=served[sector];
+ }
+ for(const site of sites)site.staff=site.jobs?served[site.building.sector]/demand[site.building.sector]:1;
+ const requested=demand.supply+demand.industry+demand.care;
+ const employed=workforce-workersLeft;
+ let powerProduced=9+(has('storage')?12:0);
+ let powerNeeded=(has('transit')?5:0)+(has('circular')?3:0);
+ for(const {building,staff,connection} of sites){
+  powerProduced+=(building.energy??0)*staff*(connection?1.2:1);
+  powerNeeded+=(building.energyUse??0)*staff;
+ }
+ powerProduced=Math.round(powerProduced);
+ powerNeeded=Math.round(powerNeeded);
+ const power=powerNeeded?clamp((powerProduced+state.energy)/powerNeeded,0,1):1;
+ const energy=powerProduced-powerNeeded;
+ let foodProduced=9,materialProduced=8+[0,6,3][ownership]+(has('library')?6:0)+(has('circular')?Math.round(16*power):0);
+ let knowledge=2+[2,0,5][government]+(has('commons')?12:0);
+ let cityJoy=0;
+ const details={};
+ for(const {key,id,building,staff,connection,jobs} of sites){
+  const powered=building.energyUse?staff*power:staff;
+  const yieldFactor=powered*(connection?1.2:1);
+  const food=Math.round((building.food??0)*yieldFactor)+(id==='home'&&has('foodnet')?5:0);
+  const material=Math.round(((building.material??0)+(id==='shop'&&has('fabricator')?8:0))*yieldFactor);
+  const research=Math.round((building.knowledge??0)*yieldFactor);
+  const contentment=Math.round(((building.joy??0)+(id==='hall'&&government!==2?2:0))*powered);
+  foodProduced+=food;
+  materialProduced+=material;
+  knowledge+=research;
+  cityJoy+=contentment;
+  details[key]={connection,staff,jobs,food,material,knowledge:research,joy:contentment};
+ }
+ const foodNeeded=Math.ceil(people*[.90,.78,.70][supply]);
+ const food=foodProduced-foodNeeded;
+ const hunger=Math.max(0,-(state.food+food));
+ const material=materialProduced+[-4,-1,4][supply]-Math.ceil(people/6);
+ const materialShortage=state.material+material<0;
+ const crowd=Math.max(0,people-capacity);
+ const access=homes?Math.round(6*connectedHomes/homes):0;
+ const joy=clamp(43+cityJoy+access+(has('transit')?Math.round(10*power):0)+(has('library')?6:0)+[6,0,2][ownership]+[9,5,0][supply]+[4,7,0][government]+[3,9,5][work]-2*crowd-Math.round(16*(1-power))-(materialShortage?8:0)-Math.min(30,hunger*3),0,100);
+ const growth=hunger||joy<35?-Math.min(Math.max(0,people-12),Math.max(1,Math.ceil(hunger/5))):Math.min(Math.max(0,capacity-people),Math.floor(joy/13));
+ return {capacity,material,energy,knowledge,joy,growth,food,foodProduced,foodNeeded,hunger,power,powerProduced,powerNeeded,materialShortage,workforce,requested,employed,demand,served,linked,connected,details};
+}
+const signed = value => (value>=0?'+':'−')+Math.abs(value);
+function renderStatus() {
+ const e=forecast;
+ $('city-name').textContent=state.name;
+ $('year').textContent='Jahr '+state.year;
+ $('subtitle').textContent=state.free?'Freies Bauen und Forschen ist aktiviert.':'Eine Siedlung für deine Ideen. Alles wächst in deinem Tempo.';
+ const stats=[['people','Bevölkerung',state.people,'/ '+e.capacity+' Plätze'],['leaf','Nahrung',state.food,signed(e.food)+'/Jahr'],['box','Material',state.material,signed(e.material)+'/Jahr'],['bolt','Energie',state.energy,signed(e.energy)+'/Jahr'],['flask','Wissen',state.knowledge,signed(e.knowledge)+'/Jahr'],['tool','Besetzte Stellen',e.employed,'/ '+e.requested+' Stellen'],['heart','Zufriedenheit',e.joy+' %','']];
+ $('metrics').innerHTML=stats.map(([glyph,label,value,note])=>'<div class="metric"><span class="metric-icon">'+icon(glyph,18)+'</span><div><small>'+label+'</small><strong>'+value+' <em>'+note+'</em></strong></div></div>').join('');
+ const goals=[['60 Einwohner',state.people>=60],['3 Innovationen',state.tech.length>=3],['10 vernetzte Gebäude',e.connected>=10],['85 % Zufriedenheit',e.joy>=85]];
+ $('goals').innerHTML='<div class="goals-title">'+icon('flag')+' Meilensteine</div>'+goals.map(([label,done])=>'<span class="goal '+(done?'done':'')+'"><i aria-label="'+(done?'Erreicht':'Offen')+'">'+(done?'✓':'')+'</i>'+label+'</span>').join('');
+}
+function renderPanel() {
+ const panel=$('panel');
+ panel.setAttribute('aria-labelledby','tab-'+tab);
+ document.querySelectorAll('.tab').forEach(button => {const active=button.id==='tab-'+tab;button.setAttribute('aria-selected',active);button.tabIndex=active?0:-1;});
+ const headings={build:['Stadt bauen','Werte bei voller Besetzung. Vernetzte Betriebe produzieren 20 % mehr.'],policy:['Deine Spielregeln','Regeln ändern Versorgung, freie Zeit und die Verteilung von Stellen.'],research:['Zukunft erfinden','Projekte kosten Wissen. Die Forschung läuft mit jedem Jahr weiter.'],city:['Stadtinfo','Versorgung, Wege und die Chronik deiner Siedlung.']};
+ const [title,description]=headings[tab];
+ let body='';
+ if(tab==='city'){
+  body=cityReport();
+ } else if(tab==='policy'){
+  body=Object.entries(policies).map(([id,policy])=>'<fieldset class="policy"><legend>'+policy.name+'</legend><div class="options">'+policy.choices.map(([name],index)=>'<button data-policy="'+id+'" data-index="'+index+'" aria-pressed="'+(state.policy[id]===index)+'">'+name+'</button>').join('')+'</div><p>'+policy.choices[state.policy[id]][1]+'</p></fieldset>').join('');
+ } else {
+  const isBuild=tab==='build';
+  body=(isBuild?'':projectStatus())+'<div class="cards">'+Object.entries(isBuild?buildings:innovations).map(([id,item])=>{
+   const unlocked=state.tech.includes(id);
+   const short=!state.free&&state[isBuild?'material':'knowledge']<item.cost;
+   const active=isBuild&&mode===id;
+   const inProgress=!state.free&&state.project?.id===id;
+   const cost=unlocked?'✓ Aktiv':inProgress?'Läuft':state.free?'Frei':item.cost+(isBuild?' Mat.':' W.');
+   const requirements=!isBuild&&!unlocked&&!state.free?'<small>'+item.years+' '+(item.years===1?'Jahr':'Jahre')+(item.requires?' · braucht '+innovations[item.requires].name:'')+'</small>':'';
+   return '<button class="card'+(active||inProgress?' selected':'')+'" data-'+(isBuild?'build':'research')+'="'+id+'" '+(isBuild?'aria-pressed="'+active+'"':unlocked||inProgress?'disabled':'')+'><span class="tile-icon" style="--tint:'+(item.tint??'#e9efe2')+'">'+icon(item.icon)+'</span><span class="card-main"><strong>'+item.name+'</strong><small>'+item.desc+'</small>'+requirements+'</span><span class="cost'+(short&&!unlocked?' short':'')+'">'+cost+'</span></button>';
+  }).join('')+'</div>';
+ }
+ panel.innerHTML='<div class="panel-head"><h2>'+title+'</h2><p>'+description+'</p></div>'+body;
+}
+function projectStatus() {
+ if(!state.project)return '';
+ const {id,remaining}=state.project;
+ const {years,cost,name}=innovations[id];
+ return '<div class="city-note"><strong>'+name+'</strong><p>Noch '+remaining+' '+(remaining===1?'Jahr':'Jahre')+'</p>'+
+  '<progress aria-label="Projektfortschritt" value="'+(years-remaining)+'" max="'+years+'"></progress>'+
+  '<button class="quiet" data-cancel-project>Abbrechen · '+Math.floor(cost/2)+' Wissen zurück</button></div>';
+}
+function cityReport() {
+ const e=forecast;
+ const notices=[];
+ if(e.hunger)notices.push(e.hunger+' Nahrung fehlt im nächsten Jahr. Die Bevölkerung könnte schrumpfen.');
+ if(e.power<1)notices.push('Der Energiemangel drosselt Gebäude auf '+Math.round(e.power*100)+' % ihrer besetzten Leistung.');
+ if(e.materialShortage)notices.push('Für das nächste Jahr reicht der Materialvorrat nicht.');
+ const warnings=notices.length?'<div class="city-note warning"><p>'+notices.join('</p><p>')+'</p></div>':'';
+ const sectors=[['Versorgung','supply'],['Produktion & Forschung','industry'],['Gemeinwohl','care']];
+ const balance=[['Nahrung · Ernte / Bedarf',e.foodProduced+' / '+e.foodNeeded],['Energie · Produktion / Bedarf',e.powerProduced+' / '+e.powerNeeded],['Neue Einwohner',signed(e.growth)]];
+ const rows=entries=>'<dl class="balance">'+entries.map(([key,value])=>'<dt>'+key+'</dt><dd>'+value+'</dd>').join('')+'</dl>';
+ const history=state.history.length?'<ul class="history">'+state.history.map(entry=>'<li><strong>Jahr '+entry.year+'</strong>'+signed(entry.growth)+' Einwohner · '+signed(entry.food)+' Nahrung · '+signed(entry.energy)+' Energie'+(entry.completed?'<br>'+innovations[entry.completed].name+' fertig':'')+'</li>').join('')+'</ul>':'<p class="city-note">Die Chronik beginnt mit deinem nächsten Jahr.</p>';
+ return warnings+rows(balance)+'<h3 class="subhead">Stellen je Bereich</h3>'+rows(sectors.map(([label,id])=>[label,e.served[id]+' / '+e.demand[id]]))+
+  '<div class="city-note"><strong>'+e.connected+' vernetzte Gebäude</strong><p>Ab drei verbundenen Wegen zählen angrenzende Häuser zum Netz. Vernetzte Wohnkollektive steigern die Zufriedenheit.</p><button class="quiet" data-map-layer>'+(networkVisible?'Wegenetz ausblenden':'Wegenetz anzeigen')+'</button></div>'+
+  '<h3 class="subhead">Chronik</h3>'+history;
+}
+function renderMapTip() {
+ const message=mode==='remove'?'Wähle ein Gebäude oder einen Weg zum Abbauen.':mode?buildings[mode].name+' · Wähle ein freies Feld.':'Wähle unter Bauen ein Gebäude oder klicke auf ein Feld.';
+ $('map-tip').textContent=mapMessage||message;
+ $('remove').classList.toggle('active',mode==='remove');
+ $('remove').setAttribute('aria-pressed',mode==='remove');
+ $('cancel-mode').hidden=!mode;
+ $('world').style.cursor=mode?'crosshair':'default';
+}
+function update({save=true}={}) {
+ const focused=document.activeElement;
+ const focusData=focused?.dataset;
+ const scroll=$('panel').scrollTop;
+ forecast=economy();
+ renderStatus();
+ renderPanel();
+ const openJobs=forecast.requested-forecast.employed;
+ $('panel-status').textContent=openJobs?openJobs+' offene Stellen':forecast.connected+' Gebäude am Wegenetz';
+ $('panel').scrollTop=scroll;
+ if (focusData?.build) $('panel').querySelector('[data-build="'+focusData.build+'"]')?.focus({preventScroll:true});
+ if (focusData?.policy) $('panel').querySelector('[data-policy="'+focusData.policy+'"][data-index="'+focusData.index+'"]')?.focus({preventScroll:true});
+ if (save) persist();
+ renderMapTip();
+ draw();
+}
+const canvas=$('world');
+const ctx=canvas.getContext('2d');
+let scene={width:0,height:0,dx:1,dy:1,ox:0,oy:0};
+const river=[8,8,8,9,9,9,8,8,7,7];
+const water=(x,y)=>x===river[y]||(y>0&&x===river[y-1]&&x!==river[y]);
+const noise=(x,y,seed=0)=>{
+ const value=Math.sin(x*127.1+y*311.7+seed*74.7)*43758.5453;
+ return value-Math.floor(value);
+};
+const project=(x,y,z=0)=>[scene.ox+(x-y)*scene.dx,scene.oy+(x+y)*scene.dy-z*scene.dx];
+function polygon(points,fill,stroke,width=1) {
+ ctx.beginPath();
+ points.forEach(([x,y],i)=>i?ctx.lineTo(x,y):ctx.moveTo(x,y));
+ ctx.closePath();
+ if(fill){ctx.fillStyle=fill;ctx.fill();}
+ if(stroke){ctx.strokeStyle=stroke;ctx.lineWidth=width;ctx.stroke();}
+}
+function surface(x,y,w,d,z,color,edge) {
+ polygon([project(x,y,z),project(x+w,y,z),project(x+w,y+d,z),project(x,y+d,z)],color,edge);
+}
+function line(points,color,width=1) {
+ ctx.beginPath();
+ points.forEach(([x,y],i)=>i?ctx.lineTo(x,y):ctx.moveTo(x,y));
+ ctx.strokeStyle=color;ctx.lineWidth=width;ctx.lineCap='round';ctx.lineJoin='round';ctx.stroke();
+}
+function oval(x,y,rx,ry,fill) {
+ ctx.beginPath();
+ ctx.ellipse(x,y,rx,ry,0,0,2*Math.PI);
+ ctx.fillStyle=fill;
+ ctx.fill();
+}
+function block(x,y,w,d,h,colors,z=0) {
+ const a=project(x,y,z+h),b=project(x+w,y,z+h),c=project(x+w,y+d,z+h),d1=project(x,y+d,z+h);
+ polygon([d1,c,project(x+w,y+d,z),project(x,y+d,z)],colors[1]);
+ polygon([b,c,project(x+w,y+d,z),project(x+w,y,z)],colors[2]);
+ polygon([a,b,c,d1],colors[0]);
+}
+function tree(x,y,scale,seed) {
+ const [px,py]=project(x,y);
+ const a=scene.dx*scale;
+ oval(px+a*.07,py,a*.46,a*.18,'#37563629');
+ line([[px,py],[px,py-a*.76]],'#765d3b',Math.max(1,a*.083));
+ const palettes=[['#527e53','#67985f','#8eb174'],['#638d54','#83a765','#a1bd79'],['#3f735c','#5a8b68','#75a77b']];
+ const [dark,mid,light]=palettes[Math.floor(seed*palettes.length)];
+ oval(px,py-a*.58,a*.37,a*.42,dark);
+ oval(px-a*.1,py-a*.68,a*.31,a*.35,mid);
+ oval(px-a*.18,py-a*.82,a*.17,a*.13,light);
+}
+function house(x,y,w,d,h,roof) {
+ surface(x+.1,y+.14,w+.04,d+.02,0,'#52735142');
+ block(x,y,w,d,h,['#ece0bd','#e0cba6','#b09b78']);
+ const ridge=h+.23;
+ const p1=project(x-.035,y+d/2,ridge),p2=project(x+w+.035,y+d/2,ridge);
+ polygon([project(x-.035,y+d+.036,h),project(x+w+.035,y+d+.036,h),p2,p1],roof[0]);
+ polygon([project(x-.035,y-.035,h),project(x+w+.035,y-.035,h),p2,p1],roof[1]);
+ polygon([project(x+w+.035,y-.035,h),project(x+w+.035,y+d+.036,h),p2],roof[2]);
+ line([p1,p2],roof[1],1.3);
+ for(const offset of [.17,.42]){
+  const wy=y+d+.006;
+  polygon([project(x+w*offset,wy,h*.65),project(x+w*(offset+.16),wy,h*.65),project(x+w*(offset+.16),wy,h*.38),project(x+w*offset,wy,h*.38)],'#537575');
+ }
+ const wy=y+d+.007;
+ polygon([project(x+w*.73,wy,h*.54),project(x+w*.89,wy,h*.54),project(x+w*.89,wy,0),project(x+w*.73,wy,0)],'#896748');
+}
+function drawTile(x,y,id) {
+ const tint=noise(x,y);
+ if(water(x,y)){
+  surface(x,y,1,1,0,tint>.5?'#84b5b3':'#7eafad','#9fc3b3');
+  for(let i=0;i<3;i++){
+   const yOffset=.22+i*.25;
+   const xOffset=.13+noise(x,y,i)*.33;
+   line([project(x+xOffset,y+yOffset),project(x+xOffset+.23,y+yOffset)],i===0?'#b9d8cb':'#6da2a4',1);
+  }
+  return;
+ }
+ const grass=['#b5c78b','#adc282','#b8c88d','#acc184','#b2c685'][Math.floor(tint*5)];
+ surface(x,y,1,1,0,grass,'#95ad744d');
+ if(id==='road'){
+  surface(x+.03,y+.03,.94,.94,0,'#e1ce9b','#ceb784');
+  for(let i=0;i<4;i++){
+   const [px,py]=project(x+.16+noise(x,y,i+3)*.65,y+.17+noise(y,x,i)*.63);
+   oval(px,py,1.3,.7,'#b6a27680');
+  }
+ }
+ if(id==='home'){
+  surface(x+.08,y+.09,.84,.83,0,'#ccce9a');
+  house(x+.18,y+.17,.58,.48,.38,[['#b96046','#d8895a','#98543f'],['#a66c47','#c9955b','#865837'],['#5d7d70','#82a293','#49685f']][Math.floor(tint*3)]);
+  tree(x+.15,y+.77,.45,tint);
+  if(state.tech.includes('foodnet')){
+   block(x+.22,y+.53,.43,.12,.1,['#79a45c','#597b41','#486838'],.43);
+  }
+ }
+ if(id==='farm'){
+  surface(x+.07,y+.1,.87,.8,0,'#bf9f6b','#a78e5a');
+  for(let i=0;i<5;i++){
+   const xx=x+.16+i*.155;
+   line([project(xx,y+.17),project(xx,y+.82)],'#846c42',1.4);
+   for(let j=0;j<4;j++){
+    const [px,py]=project(xx,y+.21+j*.17,.037);
+    oval(px,py,scene.dx*.075,scene.dx*.042,(i+j)%3?'#5c9258':'#e0c76e');
+   }
+  }
+ }
+ if(id==='solar'){
+  surface(x+.08,y+.09,.84,.82,0,'#d7ce9e');
+  for(let i=0;i<2;i++){
+   for(let j=0;j<2;j++){
+    const xx=x+.13+i*.38, yy=y+.13+j*.37;
+    block(xx+.09,yy+.075,.12,.12,.16,['#768879','#778477','#53675c']);
+    const corners=[project(xx,yy,.23),project(xx+.33,yy,.23),project(xx+.33,yy+.27,.12),project(xx,yy+.27,.12)];
+    polygon(corners,'#4c7286','#d1d8ca',1);
+    line([project(xx+.165,yy,.23),project(xx+.165,yy+.27,.12)],'#97b5be',.8);
+   }
+  }
+  if(state.tech.includes('storage')){
+   block(x+.15,y+.84,.66,.13,.16,['#ddd4b5','#b4a07d','#968568']);
+  }
+ }
+ if(id==='shop'){
+  surface(x+.07,y+.08,.85,.85,0,'#c7bf93');
+  house(x+.13,y+.1,.73,.6,.42,['#a97550','#be9466','#835638']);
+  block(x+.67,y+.19,.12,.13,.69,['#d9b79a','#b48d74','#93735e']);
+  block(x+.28,y+.77,.13,.12,.12,['#bc925e','#9e6d44','#856044']);
+  if(state.tech.includes('fabricator'))block(x+.48,y+.75,.32,.18,.2,['#7ba9a5','#5e8e87','#497772']);
+ }
+ if(id==='lab'){
+  surface(x+.07,y+.08,.85,.84,0,'#cdd7b0');
+  block(x+.17,y+.18,.65,.63,.47,['#dadfc5','#c1ccad','#90aa98']);
+  block(x+.30,y+.24,.38,.38,.13,['#91bcbc','#77a3a6','#567e83'],.47);
+  const [px,py]=project(x+.49,y+.43,.6),a=scene.dx;
+  oval(px,py,a*.16,a*.065,'#d9e8d6');
+  line([[px,py],[px,py-a*.32]],'#5a7876',1.3);
+  oval(px,py-a*.32,2,2,'#efca75');
+  if(state.tech.includes('commons')){
+   line([[px-a*.14,py-a*.28],[px+a*.14,py-a*.34]],'#ecba78',2);
+   line([[px-a*.10,py-a*.2],[px+a*.11,py-a*.24]],'#ecba78',1.5);
+  }
+  for(let i=0;i<3;i++){
+   const xx=x+.25+i*.16;
+   polygon([project(xx,y+.814,.32),project(xx+.1,y+.814,.32),project(xx+.1,y+.814,.15),project(xx,y+.814,.15)],'#638b91');
+  }
+ }
+ if(id==='park'){
+  surface(x+.09,y+.09,.82,.82,0,'#99b67b');
+  surface(x+.39,y+.09,.18,.82,0,'#ded1a0');
+  surface(x+.09,y+.39,.82,.18,0,'#ded1a0');
+  tree(x+.27,y+.28,.62,tint);
+  tree(x+.76,y+.74,.65,1-tint);
+  for(const [dx,dy] of [[.23,.7],[.3,.75],[.69,.2],[.74,.26],[.78,.17]]){
+   const [px,py]=project(x+dx,y+dy);
+   oval(px,py,2.1,1.5,dx>.5?'#e1b284':'#d48272');
+  }
+  if(state.tech.includes('library')){
+   block(x+.58,y+.17,.24,.21,.23,['#c8915e','#f2d5a5','#ac794e']);
+   surface(x+.55,y+.14,.3,.27,.25,'#7899a0');
+  }
+ }
+ if(id==='greenhouse'){
+  surface(x+.07,y+.08,.85,.85,0,'#c7ce99');
+  for(let i=0;i<2;i++){
+   const xx=x+.16+i*.36;
+   block(xx,y+.25,.30,.50,.23,['#bde0c9','#83b4a1','#649988']);
+   for(let j=0;j<3;j++){
+    const yy=y+.27+j*.16;
+    line([project(xx,yy,.24),project(xx+.30,yy,.24)],'#e3f0d7',1);
+   }
+  }
+ }
+ if(id==='clinic'){
+  surface(x+.06,y+.06,.88,.88,0,'#ddd7ab');
+  block(x+.15,y+.14,.71,.62,.47,['#f2e7db','#e4cfc5','#b29385']);
+  surface(x+.34,y+.28,.32,.10,.48,'#bd6d61');
+  surface(x+.45,y+.19,.10,.28,.49,'#bd6d61');
+  block(x+.37,y+.73,.24,.14,.18,['#81aaa0','#669285','#527c6f']);
+ }
+ if(id==='hall'){
+  surface(x+.07,y+.08,.85,.85,0,'#d7c597');
+  house(x+.15,y+.21,.58,.51,.37,['#7b895b','#a1b675','#62734e']);
+  const [px,py]=project(x+.78,y+.26);
+  line([[px,py],[px,py-scene.dx*.58]],'#665844',1.4);
+  polygon([[px,py-scene.dx*.58],[px+scene.dx*.25,py-scene.dx*.54],[px,py-scene.dx*.44]],'#eec277');
+ }
+ if(!id){
+  if(tint>.69){
+   tree(x+.31,y+.36,.49+tint*.29,noise(x,y,1));
+   if(tint>.84) tree(x+.73,y+.69,.44,noise(x,y,2));
+  } else {
+   for(let i=0;i<3;i++){
+    const [px,py]=project(x+.12+noise(x,y,i+8)*.72,y+.14+noise(y,x,i+9)*.69);
+    line([[px-1.6,py],[px,py-2.2],[px+1.6,py-.2]],tint>.3?'#8aa36e':'#d4d69e',.9);
+   }
+  }
+ }
+}
+function draw() {
+ const {width,height}=canvas.getBoundingClientRect();
+ if(!width||!height)return;
+ const ratio=Math.min(2,window.devicePixelRatio||1);
+ if(canvas.width!==Math.round(width*ratio)||canvas.height!==Math.round(height*ratio)){
+  canvas.width=Math.round(width*ratio);canvas.height=Math.round(height*ratio);
+ }
+ ctx.setTransform(ratio,0,0,ratio,0,0);
+ const dx=Math.min((width-34)/(2*size),(height-86)/size)*zoom;
+ scene={width,height,dx,dy:dx*.49,ox:width*.5,oy:height*.50-size*dx*.49+4};
+ const background=ctx.createLinearGradient(0,0,width,height);
+ background.addColorStop(0,'#dce7c7');
+ background.addColorStop(1,'#cfdcb8');
+ ctx.fillStyle=background;ctx.fillRect(0,0,width,height);
+ for(let row=0;row<height;row+=11){
+  for(let column=0;column<width;column+=12){
+   const n=noise(column,row);
+   if(n<.37) oval(column+noise(row,column)*9,row+n*11,.8,.65,'#8fa67a35');
+  }
+ }
+ for(let k=0;k<8;k++){
+  const left=[],right=[];
+  for(let i=0;i<=30;i++){
+   const u=i/30;
+   left.push([u*width*.43,(.08+k*.034+Math.sin(u*3.4+k*.09)*.15)*height-u*height*.22]);
+   right.push([width-u*width*.46,(.69+k*.034+Math.sin(u*3.5+k*.07)*.13)*height+u*height*.11]);
+  }
+  line(left,'#a8b99155');
+  line(right,'#a8b99155');
+ }
+ surface(-.06,.02,size+.14,size+.15,-.31,'#58705237');
+ block(0,0,size,size,.27,['#b1c688','#879760','#738756'],-.27);
+ for(let sum=0;sum<2*size-1;sum++){
+  for(let x=Math.max(0,sum-size+1);x<=Math.min(size-1,sum);x++){
+   const y=sum-x;
+   drawTile(x,y,state.tiles[tileKey(x,y)]);
+  }
+ }
+ if(state.tech.includes('transit')){
+  const stops=[[2.45,3.8,.82],[4.45,4.35,.82],[6.68,4.35,.82]];
+  stops.forEach(([x,y,z])=>line([project(x,y),project(x,y,z)],'#4b6c66',2));
+  line(stops.map(args=>project(...args)),'#d9e6dc',5);
+  line(stops.map(args=>project(...args)),'#658687',1.5);
+  block(4.96,4.25,.58,.24,.14,['#f5ecd0','#e7c479','#b77f44'],.83);
+ }
+ if(networkVisible){
+  for(const key of forecast.linked){
+   const [x,y]=key.split(',').map(Number);
+   surface(x+.045,y+.045,.91,.91,.015,'#5d988699','#fcf5c2');
+  }
+  for(const [key,details] of Object.entries(forecast.details)){
+   const [x,y]=key.split(',').map(Number);
+   const [px,py]=project(x+.76,y+.79,.03);
+   oval(px,py,4,4,details.connection?'#347b67':'#a66f4c');
+   oval(px,py,2,2,'#fff6d8');
+  }
+ }
+ const target=keyboard?cursor:hover;
+ if(target){
+  const {x,y}=target;
+  const taken=Boolean(state.tiles[tileKey(x,y)]);
+  const invalid=mode==='remove'?!taken:mode&&(taken||water(x,y));
+  surface(x+.035,y+.035,.93,.93,.015,invalid?'#d3855c4d':'#fff4be55',invalid?'#994b32':'#fcf1ba');
+ }
+}
+function tileAt(event) {
+ const rect=canvas.getBoundingClientRect();
+ const dx=(event.clientX-rect.left-scene.ox)/scene.dx;
+ const dy=(event.clientY-rect.top-scene.oy)/scene.dy;
+ const x=Math.floor((dy+dx)/2),y=Math.floor((dy-dx)/2);
+ return x>=0&&y>=0&&x<size&&y<size?{x,y}:null;
+}
+function useTile(tile) {
+ if(!tile)return;
+ const {x,y}=tile;
+ const key=tileKey(x,y), occupied=state.tiles[key];
+ if(!mode){
+  const detail=forecast.details[key];
+  if(detail){
+   const outputs=[['food','Nahrung'],['material','Material'],['knowledge','Wissen'],['joy','Zufriedenheit']].filter(([resource])=>detail[resource]).map(([resource,label])=>'+'+detail[resource]+' '+label);
+   const notes=[buildings[occupied].name,detail.connection?'Am Wegenetz':'Ohne Anschluss'];
+   if(detail.jobs)notes.push(Math.round(detail.staff*100)+' % besetzt');
+   if(outputs.length)notes.push(outputs.join(', '));
+   mapMessage=notes.join(' · ');
+  } else {
+   mapMessage=occupied?(forecast.linked.has(key)?'Fußweg · Teil eines Wegenetzes':'Fußweg · Ab drei verbundenen Wegen aktiv'):water(x,y)?'Lindenbach · Wasserfläche':'Freies Bauland · Feld '+(x+1)+' / '+(y+1);
+  }
+  renderMapTip();
+  return;
+ }
+ if(mode==='remove'){
+  if(!occupied){announce('Auf diesem Feld gibt es nichts abzubauen.');return;}
+  delete state.tiles[key];
+  if(!state.free)state.material+=Math.floor(buildings[occupied].cost/2);
+  announce(buildings[occupied].name+' abgebaut.');
+ } else {
+  const building=buildings[mode];
+  if(water(x,y)){announce('Wähle ein Feld an Land.');return;}
+  if(occupied){announce('Dieses Feld ist belegt.');return;}
+  if(!state.free&&building.cost>state.material){announce('Dafür fehlt Material. Die Jahresbilanz zeigt deine Produktion.');return;}
+  if(!state.free)state.material-=building.cost;
+  state.tiles[key]=mode;
+  announce(building.name+' gebaut.');
+ }
+ mapMessage='';
+ update();
+}
+canvas.addEventListener('pointermove',event=>{keyboard=false;hover=tileAt(event);draw();});
+canvas.addEventListener('pointerleave',()=>{hover=null;draw();});
+canvas.addEventListener('click',event=>{keyboard=false;const tile=tileAt(event);if(tile)cursor=tile;useTile(tile);});
+canvas.addEventListener('blur',()=>{keyboard=false;draw();});
+canvas.addEventListener('keydown',event=>{
+ const arrows={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,-1],ArrowDown:[0,1]};
+ if(arrows[event.key]){
+  event.preventDefault();
+  keyboard=true;
+  const [x,y]=arrows[event.key];
+  cursor={x:Math.min(size-1,Math.max(0,cursor.x+x)),y:Math.min(size-1,Math.max(0,cursor.y+y))};
+  const id=state.tiles[tileKey(cursor.x,cursor.y)];
+  mapMessage='Feld '+(cursor.x+1)+' / '+(cursor.y+1)+' · '+(id?buildings[id].name:water(cursor.x,cursor.y)?'Wasser':'Bauland');
+  renderMapTip();
+  draw();
+ } else if(event.key==='Enter'||event.key===' '){
+  event.preventDefault();
+  keyboard=true;
+  useTile(cursor);
+  draw();
+ }
+});
+new ResizeObserver(draw).observe(canvas);
+function selectTab(next,focus=false) {
+ tab=next;
+ mapMessage='';
+ if(tab!=='build')mode=null;
+ $('panel').scrollTop=0;
+ update({save:false});
+ if(focus)$('tab-'+tab).focus();
+}
+const tabs=['build','policy','research','city'];
+tabs.forEach(id=>$('tab-'+id).addEventListener('click',()=>selectTab(id)));
+document.querySelector('.tablist').addEventListener('keydown',event=>{
+ const direction={ArrowLeft:-1,ArrowRight:1};
+ if(!direction[event.key])return;
+ event.preventDefault();
+ selectTab(tabs[(tabs.indexOf(tab)+direction[event.key]+tabs.length)%tabs.length],true);
+});
+$('panel').addEventListener('click',event=>{
+ const button=event.target.closest('button');
+ if(!button)return;
+ const {build,research,policy,index}=button.dataset;
+ mapMessage='';
+ if(button.hasAttribute('data-map-layer')){toggleNetwork();return;}
+ if(button.hasAttribute('data-cancel-project')){
+  state.knowledge+=Math.floor(innovations[state.project.id].cost/2);
+  state.project=null;
+  update();
+  $('panel').querySelector('[data-research]')?.focus({preventScroll:true});
+  announce('Forschung abgebrochen. Die Hälfte des Wissens wurde erstattet.');
+  return;
+ }
+ if(build){
+  mode=mode===build?null:build;
+  update({save:false});
+  if(mode&&matchMedia('(max-width: 700px)').matches)canvas.scrollIntoView({block:'center'});
+ }
+ if(policy){
+  state.policy[policy]=Number(index);
+  update();
+ }
+ if(research){
+  const idea=innovations[research];
+  if(state.tech.includes(research))return;
+  if(state.project&&!state.free){announce('Es läuft bereits ein Forschungsprojekt.');return;}
+  if(!state.free&&idea.requires&&!state.tech.includes(idea.requires)){announce('Dafür brauchst du zuerst: '+innovations[idea.requires].name+'.');return;}
+  if(!state.free&&state.knowledge<idea.cost){announce('Dafür fehlt Wissen. Forschungshäuser liefern jedes Jahr mehr.');return;}
+  if(state.free){
+   state.tech.push(research);
+   if(state.project?.id===research)state.project=null;
+   announce(idea.name+' ist jetzt stadtweit aktiv.');
+  } else {
+   state.knowledge-=idea.cost;
+   state.project={id:research,remaining:idea.years};
+   announce(idea.name+' in Auftrag gegeben.');
+  }
+  update();
+  $('panel').querySelector('button:not(:disabled)')?.focus({preventScroll:true});
+ }
+});
+function toggleNetwork() {
+ networkVisible=!networkVisible;
+ $('network').classList.toggle('active',networkVisible);
+ $('network').setAttribute('aria-pressed',networkVisible);
+ mapMessage=networkVisible?'Wegenetz · Grün: angeschlossen. Braun: ohne Anschluss.':'';
+ update({save:false});
+ if(tab==='city'&&document.activeElement===document.body)$('panel').querySelector('[data-map-layer]')?.focus({preventScroll:true});
+}
+$('network').addEventListener('click',toggleNetwork);
+$('remove').addEventListener('click',()=>{mode=mode==='remove'?null:'remove';mapMessage='';update({save:false});});
+function cancelMode() {
+ mode=null;
+ mapMessage='';
+ update({save:false});
+}
+$('cancel-mode').addEventListener('click',()=>{cancelMode();canvas.focus({preventScroll:true});});
+document.addEventListener('keydown',event=>{
+ if(event.key==='Escape'&&!$('dialog').open&&mode)cancelMode();
+});
+function changeZoom(value) {
+ zoom=Math.max(.65,Math.min(1.35,value));
+ $('zoom-in').disabled=zoom>=1.35;
+ $('zoom-out').disabled=zoom<=.65;
+ draw();
+}
+$('zoom-in').addEventListener('click',()=>changeZoom(zoom+.15));
+$('zoom-out').addEventListener('click',()=>changeZoom(zoom-.15));
+$('zoom-reset').addEventListener('click',()=>changeZoom(1));
+$('advance').addEventListener('click',()=>{
+ const previous=forecast;
+ const foodBefore=state.food,energyBefore=state.energy;
+ state.year++;
+ state.people+=previous.growth;
+ state.material=Math.max(0,state.material+previous.material);
+ state.energy=Math.max(0,state.energy+previous.energy);
+ state.food=Math.max(0,state.food+previous.food);
+ state.knowledge+=previous.knowledge;
+ let completed=null;
+ if(state.project){
+  state.project.remaining--;
+  if(state.project.remaining===0){
+   completed=state.project.id;
+   state.tech.push(completed);
+   state.project=null;
+  }
+ }
+ state.history.unshift({year:state.year,growth:previous.growth,food:state.food-foodBefore,energy:state.energy-energyBefore,completed});
+ state.history.length=Math.min(8,state.history.length);
+ mapMessage='';
+ update();
+ announce('Jahr '+state.year+' · '+signed(previous.growth)+' Einwohner'+(completed?' · '+innovations[completed].name+' fertig':' · '+signed(previous.knowledge)+' Wissen'));
+});
+const dialog=$('dialog');
+function showDialog(title,body,actions) {
+ dialog.innerHTML='<form method="dialog"><h2 id="dialog-title">'+title+'</h2>'+body+'<div class="dialog-actions">'+actions+'</div></form>';
+ dialog.setAttribute('aria-labelledby','dialog-title');
+ if(!dialog.open)dialog.showModal();
+}
+const closeButton='<button class="primary" value="close">Schließen</button>';
+$('help').addEventListener('click',()=>showDialog('Willkommen in Morgenland',
+ '<p><strong>Bauen.</strong> Platziere Gebäude auf grünem Bauland. Drei zusammenhängende Wege bilden ein Netz. Betriebe am Netz erzeugen 20 % mehr. Klicke ein Gebäude ohne Bauwerkzeug an, um Auslastung und Ertrag zu sehen.</p>'+
+ '<p><strong>Gesellschaft.</strong> Arbeitszeit bestimmt die verfügbare Belegschaft. Mit der Priorität legst du fest, welcher Bereich offene Stellen zuerst besetzt.</p>'+
+ '<p><strong>Innovation.</strong> Starte Projekte mit Wissen. Ihre Laufzeit verstreicht, wenn du ins nächste Jahr gehst. Manche Projekte brauchen eine frühere Erfindung.</p>'+
+ '<p><strong>Stadtinfo.</strong> Prüfe Versorgung und offene Stellen vor dem Jahreswechsel. Im Kreativmodus kannst du kostenlos bauen und Ideen sofort freischalten.</p>',
+ '<div class="right">'+closeButton+'</div>'));
+$('ledger').addEventListener('click',()=>{
+ const e=forecast;
+ showDialog('Deine nächste Jahresbilanz',
+  '<p><strong>'+signed(e.food)+' Nahrung</strong> · '+e.foodProduced+' Ernte, '+e.foodNeeded+' Bedarf</p>'+
+  '<p><strong>'+signed(e.material)+' Material</strong> für Gebäude und Wege</p>'+
+  '<p><strong>'+signed(e.energy)+' Energie</strong> · '+e.powerProduced+' Produktion, '+e.powerNeeded+' Bedarf</p>'+
+  '<p><strong>'+signed(e.knowledge)+' Wissen</strong> für stadtweite Innovationen</p>'+
+  '<p><strong>'+signed(e.growth)+' Einwohner</strong> bei '+e.capacity+' Wohnplätzen und '+e.joy+' % Zufriedenheit</p>'+
+  '<p><strong>'+e.employed+' von '+e.requested+' Stellen</strong> besetzt. Die Belegschaft umfasst bis zu '+e.workforce+' Personen.</p>',
+  '<div class="right">'+closeButton+'</div>');
+});
+$('settings').addEventListener('click',()=>{
+ showDialog('Einstellungen','<label>Name deiner Siedlung<input id="name-input" type="text" maxlength="40" required></label>'+
+  '<label><input id="free-input" type="checkbox"> Kreativmodus · kostenlos bauen und forschen</label>'+
+  '<p>Deine Siedlung wird in diesem Browser gespeichert.</p>',
+  '<button class="quiet" id="ask-reset" type="button">Neu anfangen</button><div class="right"><button class="quiet" value="cancel" formnovalidate>Abbrechen</button><button class="primary" value="save">Speichern</button></div>');
+ $('name-input').value=state.name;
+ $('free-input').checked=state.free;
+ $('ask-reset').addEventListener('click',()=>{
+  showDialog('Neue Siedlung gründen?','<p>Dein bisheriger Spielstand wird dabei gelöscht.</p>',
+   '<div class="right"><button class="quiet" value="cancel" autofocus>Abbrechen</button><button class="primary" value="reset">Neu gründen</button></div>');
+  dialog.querySelector('[autofocus]').focus();
+ });
+});
+dialog.addEventListener('close',()=>{
+ if(dialog.returnValue==='save'&&$('name-input')){
+  state.name=$('name-input').value.trim()||state.name;
+  state.free=$('free-input').checked;
+  update();
+ }
+ if(dialog.returnValue==='reset'){
+  state=fresh();tab='build';mode=null;mapMessage='';networkVisible=false;
+  $('network').classList.remove('active');$('network').setAttribute('aria-pressed','false');
+  update();changeZoom(1);
+  announce('Neuer Morgen wurde gegründet.');
+ }
+ dialog.returnValue='';
+});
+update();
+</script>
+</body>
+</html>
